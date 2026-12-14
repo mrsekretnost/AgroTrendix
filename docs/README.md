@@ -1,6 +1,6 @@
 # Общий отчёт по программной инженерии: проект «АгроТрендикс» (AgroTrendix)
 
-Данный документ представляет собой сводный консолидированный отчёт команды по разработке информационно-аналитического веб-приложения **«АгроТрендикс» (AgroTrendix)** по результатам практических занятий № 1–5.
+Данный документ представляет собой сводный консолидированный отчёт команды по разработке информационно-аналитического веб-приложения **«АгроТрендикс» (AgroTrendix)** по результатам практических занятий № 1–6.
 
 ---
 
@@ -148,28 +148,46 @@
 
 | Участник команды | Роль в проекте | Зона ответственности | Отчётные материалы |
 | :--- | :--- | :--- | :--- |
-| **Шаронова Александра Ивановна** (`@Jaso505`) | Тимлид / Системный архитектор | Архитектура системы, правила внесения изменений (`CONTRIBUTING.md`), исходные материалы, UC-01, SD-01 | [MD](md/sharonova-report_pz5.md) / [DOCX](doc/sharonova-report_pz5.docx) |
-| **Грунина Ирина Александровна** (`@grunina-ia`) | Бизнес-аналитик | Сбор и систематизация требований, описание сценариев аутентификации, UC-03, SD-03 | [MD](md/grunina-report.md) / [DOCX](doc/grunina-report.docx) |
-| **Волкова Александра Павловна** (`@svaonuaa`) | UX/UI-дизайнер | Проектирование интерфейсов, сценарий расчета выручки, сводная Use Case диаграмма, UC-02, SD-02 | [MD](md/volkova-report_pz5.md) / [DOCX](doc/volkova-report_pz5.docx) |
-| **Талибов Артём Юрьевич** (`@mr_sekretnost`) | Backend-разработчик / Владелец репозитория | Инициализация репозитория, конфигурация `.gitignore`, разделы `projects/` и `modules/`, UC-05, SD-05 | [MD](md/talibov-report_pz5.md) / [DOCX](doc/talibov-report_pz5.docx) |
-| **Даудов Дауд Гасанович** (`@daudov-dg`) | QA-инженер (Инженер по качеству) | Методология тестирования, анализ альтернативных потоков, сценарии сравнения цен и стратегий, UC-04, SD-04 | [MD](md/daudov-report.md) / [DOCX](doc/daudov-report_pz4.docx) |
+| **Шаронова Александра Ивановна** (@Jaso505) | Тимлид / Системный архитектор | Архитектура системы, правила внесения изменений (CONTRIBUTING.md), исходные материалы, UC-01, SD-01, модуль xlsx-import | [MD](md/sharonova/sharonova-report_pz6.md) / [DOCX](doc/sharonova/sharonova-report_pz6.docx) |
+| **Грунина Ирина Александровна** (@grunina-ia) | Бизнес-аналитик | Сбор и систематизация требований, описание сценариев аутентификации, UC-03, SD-03 | [MD](md/grunina/grunina_report_pz5.md) / [DOCX](doc/grunina/grunina_report_pz5.docx) |
+| **Волкова Александра Павловна** (@svaonuaa) | UX/UI-дизайнер | Проектирование интерфейсов, сценарий расчёта выручки, сводная Use Case диаграмма, UC-02, SD-02, модуль 
+evenue-calculator | [MD](md/volkova/volkova-report_pz6.md) / [DOCX](doc/volkova/volkova-report_pz6.docx) |
+| **Талибов Артём Юрьевич** (@mr_sekretnost) | Backend-разработчик / Владелец репозитория | Инициализация репозитория, конфигурация .gitignore, разделы projects/ и modules/, UC-05, SD-05, модуль scenario-management | [MD](md/talibov/talibov-report_pz6.md) / [DOCX](doc/talibov/talibov-report_pz6.docx) |
+| **Даудов Дауд Гасанович** (@daudov-dg) | QA-инженер (Инженер по качеству) | Методология тестирования, анализ альтернативных потоков, сценарии сравнения цен и стратегий, UC-04, SD-04, модуль 
+egion-price-comparison | [MD](md/daudov/daudov-report_pz6.md) / [DOCX](doc/daudov/daudov-report_pz6.docx) |
 
 ---
 
 ## 7. Ссылки на материалы и индивидуальные отчёты
 
-- **Исходные методические материалы и задания (ПЗ № 1–5):** в каталоге [`source-material/`](../source-material/README.md).
+- **Исходные методические материалы и задания (ПЗ № 1–5):** в каталоге [source-material/](../source-material/README.md).
+
+### Практическое задание № 6 (Разработка и модульная реализация функциональных компонентов)
+
+В рамках ПЗ № 6 реализованы изолированные программные модули бизнес-логики в каталоге [modules/](../modules/README.md) с обработкой основного и альтернативных потоков (A1, A2):
+
+| Модуль | Ответственный разработчик | Связанные ФТ / UC | Реализация и документация | Отчётные материалы |
+| :--- | :--- | :--- | :--- | :--- |
+| xlsx-import | **Шаронова А.И.** | ФТ-20, ФТ-21, UC-01, SD-01 | [xlsx_importer.py](../modules/xlsx-import/xlsx_importer.py) / [README](../modules/xlsx-import/README.md) | [MD](md/sharonova/sharonova-report_pz6.md) / [DOCX](doc/sharonova/sharonova-report_pz6.docx) |
+| 
+evenue-calculator | **Волкова А.П.** | ФТ-13, UC-02, SD-02 | [
+evenue_calculator.py](../modules/revenue-calculator/revenue_calculator.py) / [README](../modules/revenue-calculator/README.md) | [MD](md/volkova/volkova-report_pz6.md) / [DOCX](doc/volkova/volkova-report_pz6.docx) |
+| 
+egion-price-comparison | **Даудов Д.Г.** | ФТ-11, UC-04, SD-04 | [
+egion_price_comparator.py](../modules/region-price-comparison/region_price_comparator.py) / [README](../modules/region-price-comparison/README.md) | [MD](md/daudov/daudov-report_pz6.md) / [DOCX](doc/daudov/daudov-report_pz6.docx) |
+| scenario-management | **Талибов А.Ю.** | ФТ-14, ФТ-18, UC-05, SD-05 | [scenario_service.py](../modules/scenario-management/scenario_service.py) / [README](../modules/scenario-management/README.md) | [MD](md/talibov/talibov-report_pz6.md) / [DOCX](doc/talibov/talibov-report_pz6.docx) |
+| uth-service | **Грунина И.А.** | ФТ-02, UC-03, SD-03 | *ожидается загрузка участником* | *ожидается загрузка участником* |
 
 ### Индивидуальные отчёты по практическому заданию № 5 (Организация репозитория):
-- **Шаронова А.И.** (Тимлид / Системный архитектор): [MD](md/sharonova-report_pz5.md) / [DOCX](doc/sharonova-report_pz5.docx)
-- **Волкова А.П.** (UX/UI-дизайнер): [MD](md/volkova-report_pz5.md) / [DOCX](doc/volkova-report_pz5.docx)
-- **Талибов А.Ю.** (Backend-разработчик): [MD](md/talibov-report_pz5.md) / [DOCX](doc/talibov-report_pz5.docx)
-- **Грунина И.А.** (Бизнес-аналитик): *в процессе загрузки участником*
-- **Даудов Д.Г.** (QA-инженер): *в процессе загрузки участником*
+- **Шаронова А.И.** (Тимлид / Системный архитектор): [MD](md/sharonova/sharonova-report_pz5.md) / [DOCX](doc/sharonova/sharonova-report_pz5.docx)
+- **Волкова А.П.** (UX/UI-дизайнер): [MD](md/volkova/volkova-report_pz5.md) / [DOCX](doc/volkova/volkova-report_pz5.docx)
+- **Талибов А.Ю.** (Backend-разработчик): [MD](md/talibov/talibov-report_pz5.md) / [DOCX](doc/talibov/talibov-report_pz5.docx)
+- **Грунина И.А.** (Бизнес-аналитик): [MD](md/grunina/grunina_report_pz5.md) / [DOCX](doc/grunina/grunina_report_pz5.docx)
+- **Даудов Д.Г.** (QA-инженер): [MD](md/daudov/daudov-report_pz5.md) / [DOCX](doc/daudov/daudov-report_pz5.docx)
 
 ### Индивидуальные отчёты по предыдущим этапам проектирования (ПЗ № 1–4):
-- **Шаронова А.И.**: [MD](md/sharonova-report_pz4.md) / [DOCX](doc/sharonova-report_pz4.docx)
-- **Волкова А.П.**: [MD](md/volkova-report.md) / [DOCX](doc/volkova-report.docx)
-- **Даудов Д.Г.**: [MD](md/daudov-report.md) / [DOCX](doc/daudov-report_pz4.docx)
-- **Грунина И.А.**: [MD](md/grunina-report.md) / [DOCX](doc/grunina-report.docx)
-- **Талибов А.Ю.**: [MD](md/talibov-report.md) / [DOCX](doc/talibov-report.docx)
+- **Шаронова А.И.**: [MD](md/sharonova/sharonova-report_pz4.md) / [DOCX](doc/sharonova/sharonova-report_pz4.docx)
+- **Волкова А.П.**: [MD](md/volkova/volkova-report.md) / [DOCX](doc/volkova/volkova-report.docx)
+- **Даудов Д.Г.**: [MD](md/daudov/daudov-report.md) / [DOCX](doc/daudov/daudov-report_pz4.docx)
+- **Грунина И.А.**: [MD](md/grunina/grunina-report.md) / [DOCX](doc/grunina/grunina-report.docx)
+- **Талибов А.Ю.**: [MD](md/talibov/talibov-report.md)
