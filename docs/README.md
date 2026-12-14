@@ -190,4 +190,4 @@ egion_price_comparator.py](../modules/region-price-comparison/region_price_compa
 - **Волкова А.П.**: [MD](md/volkova/volkova-report.md) / [DOCX](doc/volkova/volkova-report.docx)
 - **Даудов Д.Г.**: [MD](md/daudov/daudov-report.md) / [DOCX](doc/daudov/daudov-report_pz4.docx)
 - **Грунина И.А.**: [MD](md/grunina/grunina-report.md) / [DOCX](doc/grunina/grunina-report.docx)
-- **Талибов А.Ю.**: [MD](md/talibov/talibov-report.md)
+- **Талибов А.Ю.** (ПЗ № 4): [MD](md/talibov/talibov-report.md) / [DOCX](doc/talibov/talibov-report_pz4.docx)
