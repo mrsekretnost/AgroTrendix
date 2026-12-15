@@ -104,7 +104,7 @@
 - Исходный код PlantUML: [`docs/draw/sd01_import.puml`](draw/sd01_import.puml)
 - Графическая схема:
 
-![SD-01 Импорт данных о ценах](img/image3.png)
+![SD-01 Импорт данных о ценах](img/fig_4_sequence_diagram.png)
 
 ---
 
