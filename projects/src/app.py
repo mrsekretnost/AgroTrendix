@@ -1,4 +1,4 @@
-"""Единая точка входа приложения «АгроТрендикс» (базовый каркас ПЗ № 6)."""
+"""Единая точка входа приложения «АгроТрендикс» (ПЗ № 6)."""
 
 import sys
 from pathlib import Path
@@ -41,13 +41,53 @@ def handle_scenario(
     crop_name: str,
     volume_tons: float,
     sale_price_per_ton: float,
+    storage_cost_per_ton: float = 200.0,
+    logistics_cost_per_ton: float = 300.0,
 ) -> dict:
-    raise NotImplementedError("Модуль scenario-management ещё не подключён.")
+    _add_module_path("scenario-management")
+    from scenario_service import ScenarioInput, ScenarioService
+
+    service = ScenarioService()
+    return service.create_and_save_scenario(
+        ScenarioInput(
+            scenario_name=scenario_name,
+            crop_name=crop_name,
+            volume_tons=volume_tons,
+            sale_price_per_ton=sale_price_per_ton,
+            storage_cost_per_ton=storage_cost_per_ton,
+            logistics_cost_per_ton=logistics_cost_per_ton,
+        )
+    )
 
 
 def run_smoke_demo() -> None:
     print(f"=== {APP_TITLE} ===")
-    print("Каркас приложения готов к подключению модулей участников.")
+    auth = handle_auth("farmer_ivan", "AgroPass2026")
+    print(f"[1/5] Авторизация: {auth['display_name']} ({auth['role']})")
+
+    xlsx_path = MODULES_DIR / "xlsx-import" / "examples" / "rosstat_2016_example.xlsx"
+    imp = handle_import(str(xlsx_path))
+    first_rec = imp["records"][0]
+    print(f"[2/5] Импорт XLSX: {imp['records_count']} записей, первая цена = {first_rec['price_rub']} руб./т")
+
+    cmp_res = handle_compare("Пшеница 3 класс", ["Краснодарский край", "Воронежская область"])
+    print(f"[3/5] Сравнение цен: лидер {cmp_res['max_price_region']} ({cmp_res['max_price_rub']} руб./т)")
+
+    rev = handle_revenue("Краснодарский край", "Пшеница 3 класс", 500.0)
+    print(f"[4/5] Расчёт выручки (500 т): {rev['total_revenue_rub']} руб.")
+
+    scn = handle_scenario(
+        scenario_name="Сбыт пшеницы (интеграция)",
+        crop_name=str(first_rec["product_name"]),
+        volume_tons=500.0,
+        sale_price_per_ton=float(first_rec["price_rub"]),
+    )
+    print(f"[5/5] Сценарий #{scn['scenario_id']} ({scn['status']}): чистая прибыль = {scn['net_profit_rub']} руб.")
+
+    try:
+        handle_revenue("Краснодарский край", "Пшеница 3 класс", -10.0)
+    except ValueError as err:
+        print(f"[Проверка ошибки] Перехвачено корректно: {err}")
 
 
 if __name__ == "__main__":
