@@ -173,4 +173,4 @@
 | `revenue-calculator` | Расчёт прогнозируемой выручки от прямой продажи партии по региональным котировкам с валидацией объёма и наличия цены (`A1`, `A2`) | ФТ-13 (ФТ-04..06), UC-02, SD-02 | [`revenue_calculator.py`](../modules/revenue-calculator/revenue_calculator.py) |
 | `region-price-comparison` | Межрегиональное сопоставление цен по культуре, определение минимума, максимума, среднего и ценового спрэда (`A1`, `A2`) | ФТ-11, UC-04, SD-04 | [`region_price_comparator.py`](../modules/region-price-comparison/region_price_comparator.py) |
 | `scenario-management` | Формирование, расчёт чистой прибыли/рентабельности (с учётом хранения, логистики и ЕСХН) и сохранение сценария реализации (`A1`, `A2`) | ФТ-14, ФТ-18, UC-05, SD-05 | [`scenario_service.py`](../modules/scenario-management/scenario_service.py) |
-| `auth-service` | Модуль аутентификации и разграничения прав доступа пользователей (`A1`, `A2`) | ФТ-02, UC-03, SD-03 | *в ветке `origin/grunina`, ожидает слияния в `develop`* |
+| `auth-service` | Модуль аутентификации и разграничения прав доступа пользователей (`A1`, `A2`) | ФТ-02, UC-03, SD-03 | [`auth_service.py`](../modules/auth-service/auth_service.py) |
