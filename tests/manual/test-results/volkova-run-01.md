@@ -2,7 +2,7 @@
 
 - **Проверяемый коммит (`main`):** `6a34345dd0ca8950c0bb79b593dfd876c6d1507a`
 - **Объект тестирования:** `modules/region-price-comparison/region_price_comparator.py`
-- **Исполнитель:** Волкова Александра Алексеевна (`@svaonuaa`)
+- **Исполнитель:** Волкова Александра Павловна (`@svaonuaa`)
 - **Дата выполнения:** 15.12.2026
 - **Окружение:** Windows 11 (`Microsoft Windows NT 10.0.26200.0`), Python `3.13.14`
 
