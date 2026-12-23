@@ -1,0 +1,86 @@
+name: Docker delivery
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Test in container
+        run: |
+          docker build -f Dockerfile.test -t agrotrendix-tests:ci .
+          docker run --rm agrotrendix-tests:ci
+
+      - name: Build runtime image
+        run: |
+          docker build -t agrotrendix-app:ci \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" .
+
+      - name: Smoke runtime image
+        run: |
+          docker run -d --name agrotrendix-ci agrotrendix-app:ci
+          for i in {1..20}; do
+            if docker exec agrotrendix-ci python -c \
+              "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=2)"; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+
+      - name: Diagnostics and cleanup
+        if: always()
+        run: |
+          docker logs agrotrendix-ci || true
+          docker rm -f agrotrendix-ci || true
+
+      - name: Save verified image
+        if: github.event_name == 'push'
+        run: docker save -o agrotrendix-image.tar agrotrendix-app:ci
+
+      - name: Upload verified image
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-image
+          path: agrotrendix-image.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify-image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-image
+
+      - name: Load verified image
+        run: docker load -i agrotrendix-image.tar
+
+      - name: Publish to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:sha-${GITHUB_SHA}"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io \
+            -u "$GITHUB_ACTOR" --password-stdin
+          docker tag agrotrendix-app:ci "$IMAGE"
+          docker push "$IMAGE"
+          docker logout ghcr.io
